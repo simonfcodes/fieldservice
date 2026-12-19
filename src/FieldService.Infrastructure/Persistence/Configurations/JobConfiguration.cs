@@ -9,7 +9,11 @@ public class JobConfiguration : IEntityTypeConfiguration<Job>
 {
     public void Configure(EntityTypeBuilder<Job> builder)
     {
-        builder.ToTable("jobs");
+        builder.ToTable("jobs", t =>
+        {
+            t.HasCheckConstraint("ck_jobs_requested_window", "requested_window_end > requested_window_start");
+            t.HasCheckConstraint("ck_jobs_estimated_duration", "estimated_duration > interval '0'");
+        });
         builder.HasKey(j => j.Id);
         builder.Property(j => j.Status)
             .HasConversion<string>()
@@ -25,5 +29,12 @@ public class JobConfiguration : IEntityTypeConfiguration<Job>
         builder.ComplexProperty(j => j.RequestedWindow)
             .IsRequired();
         builder.Property(j => j.EstimatedDuration);
+
+        builder.ComplexProperty(j => j.RequestedWindow, window => 
+        { 
+            window.IsRequired();
+            window.Property(w => w.Start);
+            window.Property(w => w.End);
+        });
     }
 }
