@@ -14,3 +14,16 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with: 
           global-json-file: global.json
+      - name: Restore
+        run: dotnet restore
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+      - name: Test
+        run: dotnet test --no-build --configuration Release
+        
+  lint-api: 
+    runs-on: ubuntu-latest
+    steps: 
+      - uses: actions/checkout@v7
+      - name: Lint OpenAPI spec
+        run: npx --yes @redocly/cli@2.97.0 lint api/fieldservice.v1.yaml
