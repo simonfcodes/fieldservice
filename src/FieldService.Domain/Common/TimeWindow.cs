@@ -8,8 +8,8 @@ public sealed record TimeWindow
     public TimeWindow(DateTimeOffset start, DateTimeOffset end)
     {        
         if (end <= start) throw new ArgumentException("End time must be after start time.", nameof(end));       
-        Start = start;
-        End = end;
+        Start = start.ToUniversalTime();
+        End = end.ToUniversalTime();
     }
 
     public TimeSpan Duration => End - Start;
