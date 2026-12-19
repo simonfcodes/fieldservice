@@ -1,6 +1,4 @@
-using System;
-
-namespace FieldService.Domain.Scheduling;
+namespace FieldService.Domain.Common;
 
 public sealed record TimeWindow
 {
