@@ -12,6 +12,12 @@ public class Job
     public TimeWindow RequestedWindow { get; }
     public TimeSpan EstimatedDuration { get; }
 
+    private Job()
+    {
+        Title = null!;
+        RequestedWindow = null!;
+    }
+
     public Job(SiteId siteId, string title, TimeWindow requestedWindow, TimeSpan estimatedDuration)
     {
         ArgumentNullException.ThrowIfNull(requestedWindow);
