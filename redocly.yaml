@@ -1,0 +1,5 @@
+extends: 
+  - recommended
+rules: 
+  # Local dev server is intentional until we have a deployed environment.
+  no-server-example.com: off
