@@ -28,4 +28,14 @@ public class TimeWindowTests
         { new TimeWindow(Nine, Nine.AddHours(2)), new TimeWindow(Nine.AddHours(1), Nine.AddHours(3)), true },
         { new TimeWindow(Nine, Nine.AddHours(2)), new TimeWindow(Nine.AddHours(2), Nine.AddHours(4)), false }
     };
+
+    [Fact]
+    public void Constructor_NormalisesTimesToUtc()
+    {
+        var nineAmPlusOne = new DateTimeOffset(2027, 1, 5, 9, 0, 0, TimeSpan.FromHours(1));
+        var window = new TimeWindow(nineAmPlusOne, nineAmPlusOne.AddHours(2));
+        Assert.Equal(TimeSpan.Zero, window.Start.Offset);
+        Assert.Equal(TimeSpan.Zero, window.End.Offset);
+        Assert.Equal(new DateTimeOffset(2027, 1, 5, 8, 0, 0, TimeSpan.Zero), window.Start);
+    }
 }
