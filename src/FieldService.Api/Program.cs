@@ -1,3 +1,4 @@
+using FieldService.Api.Jobs;
 using FieldService.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,7 +10,12 @@ var connectionString = builder.Configuration.GetConnectionString("FieldService")
     ?? throw new InvalidOperationException("Connection string 'FieldService' not found.");
 
 builder.Services.AddInfrastructure(connectionString);
+builder.Services.AddScoped<CreateJobHandler>();
+builder.Services.AddScoped<GetJobHandler>();
+
 var app = builder.Build();
+
+app.MapJobEndpoints();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
