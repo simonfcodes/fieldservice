@@ -1,4 +1,6 @@
+using FieldService.Api.Errors;
 using FieldService.Api.Jobs;
+using FieldService.Api.Json;
 using FieldService.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +14,11 @@ var connectionString = builder.Configuration.GetConnectionString("FieldService")
 builder.Services.AddInfrastructure(connectionString);
 builder.Services.AddScoped<CreateJobHandler>();
 builder.Services.AddScoped<GetJobHandler>();
+builder.Services.ConfigureHttpJsonOptions(options =>
+    JsonConfiguration.Apply(options.SerializerOptions)
+);
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 
 var app = builder.Build();
 
@@ -24,5 +31,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseExceptionHandler();
 
 app.Run();

@@ -1,11 +1,15 @@
-@FieldService.Api_HostAddress = http://localhost:5139
+@HostAddress = http://localhost:5139
 
-GET {{FieldService.Api_HostAddress}}/openapi/v1.json
-Accept: application/json
+POST {{HostAddress}}/v1/jobs
+Content-Type: application/json
 
-###
-
-GET {{FieldService.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+{
+  "siteId": "0193f3a2-5c1e-7b4a-9d2f-1a2b3c4d5e6f",  
+  "requestedWindow": {
+    "start": "2027-01-05T09:00:00Z",
+    "end": "2027-01-05T12:00:00Z"
+  },
+  "estimatedDuration": "PT2H"
+}
 
 ###
