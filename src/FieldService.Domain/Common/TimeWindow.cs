@@ -7,7 +7,7 @@ public sealed record TimeWindow
 
     public TimeWindow(DateTimeOffset start, DateTimeOffset end)
     {        
-        if (end <= start) throw new ArgumentException("End time must be after start time.", nameof(end));       
+        if (end <= start) throw new DomainValidationException(nameof(end), "End time must be after start time.");       
         Start = start.ToUniversalTime();
         End = end.ToUniversalTime();
     }
