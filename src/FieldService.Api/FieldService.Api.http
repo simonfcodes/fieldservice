@@ -8,9 +8,9 @@ Content-Type: application/json
   "siteId": "0193f3a2-5c1e-7b4a-9d2f-1a2b3c4d5e6f",  
   "requestedWindow": {
     "start": "2027-01-05T09:00:00Z",
-    "end": "2027-01-05T12:00:00Z"
+    "end": "2027-01-05T08:00:00Z"
   },
-  "estimatedDuration": "banana"
+  "estimatedDuration": "PT2H"
 }
 
 ###
