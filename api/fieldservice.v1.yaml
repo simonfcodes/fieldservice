@@ -92,6 +92,7 @@ paths:
     get:
       operationId: getJob
       summary: Get a job by ID
+      security: []
       parameters: 
         - $ref: '#/components/parameters/jobId'
       responses: 
