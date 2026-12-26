@@ -12,7 +12,8 @@ public class TimeWindowTests
     {
         var start = Nine;
         var end = Nine.AddHours(-1);
-        Assert.Throws<ArgumentException>(() => new TimeWindow(start, end));
+        var ex = Assert.Throws<DomainValidationException>(() => new TimeWindow(start, end));
+        Assert.Equal("end", ex.Field);
     }    
 
     [Theory]

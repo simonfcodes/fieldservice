@@ -21,13 +21,16 @@ public class Job
     public Job(SiteId siteId, string title, TimeWindow requestedWindow, TimeSpan estimatedDuration)
     {
         ArgumentNullException.ThrowIfNull(requestedWindow);
-        ArgumentException.ThrowIfNullOrWhiteSpace(title);
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(estimatedDuration, TimeSpan.Zero);
+        ArgumentNullException.ThrowIfNull(title);
+        if (string.IsNullOrWhiteSpace(title))
+            throw new DomainValidationException(nameof(title), "Title cannot be blank");
+        if (estimatedDuration <= TimeSpan.Zero) 
+            throw new DomainValidationException(nameof(estimatedDuration), "Estimated duration must be positive");        
 
         if (siteId == default) 
-            throw new ArgumentException("SiteId cannot be empty", nameof(siteId));
+            throw new DomainValidationException(nameof(siteId), "SiteId cannot be empty");
         if (estimatedDuration > requestedWindow.Duration ) 
-            throw new ArgumentException("Estimated duration cannot exceed requested window duration", nameof(estimatedDuration));
+            throw new DomainValidationException(nameof(estimatedDuration), "Estimated duration cannot exceed requested window duration");
         Id = Guid.CreateVersion7();
         SiteId = siteId;
         Title = title.Trim();

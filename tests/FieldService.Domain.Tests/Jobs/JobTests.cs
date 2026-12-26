@@ -31,16 +31,16 @@ public class JobTests
     [InlineData("    ")]
     public void Constructor_NewJob_ThrowsExceptionWithBlankTitle(string title)
     {
-        var ex = Assert.ThrowsAny<ArgumentException>(() => CreateJob(title: title));
-        Assert.Equal("title", ex.ParamName);
+        var ex = Assert.Throws<DomainValidationException>(() => CreateJob(title: title));
+        Assert.Equal("title", ex.Field);
     }
 
     [Theory]
     [MemberData(nameof(EstimatedDurationCases))]
     public void Constructor_NewJob_ThrowsExceptionWithNonPositiveEstimatedDuration(TimeSpan estimatedDuration)
     {        
-        var ex = Assert.ThrowsAny<ArgumentException>(() => CreateJob(estimatedDuration: estimatedDuration));
-        Assert.Equal("estimatedDuration", ex.ParamName);
+        var ex = Assert.Throws<DomainValidationException>(() => CreateJob(estimatedDuration: estimatedDuration));
+        Assert.Equal("estimatedDuration", ex.Field);
     }
 
     public static TheoryData<TimeSpan> EstimatedDurationCases => new()
@@ -52,14 +52,14 @@ public class JobTests
     [Fact]
     public void Constructor_NewJob_ThrowsExceptionWhenDurationExceedsRequestedWindow()
     {
-        var ex = Assert.ThrowsAny<ArgumentException>(() => CreateJob(estimatedDuration: TimeSpan.FromHours(3)));
-        Assert.Equal("estimatedDuration", ex.ParamName);
+        var ex = Assert.Throws<DomainValidationException>(() => CreateJob(estimatedDuration: TimeSpan.FromHours(3)));
+        Assert.Equal("estimatedDuration", ex.Field);
     }
 
     [Fact]
     public void Constructor_NewJob_ThrowsExceptionWithNullRequestedWindow()
     {        
-        var ex = Assert.ThrowsAny<ArgumentException>(() => new Job(SiteId.New(), "Boiler Service", null!, TimeSpan.FromHours(1)));
+        var ex = Assert.Throws<ArgumentNullException>(() => new Job(SiteId.New(), "Boiler Service", null!, TimeSpan.FromHours(1)));
         Assert.Equal("requestedWindow", ex.ParamName);
     }
 
@@ -75,8 +75,8 @@ public class JobTests
     [Fact]
     public void Constructor_NewJob_ThrowsExceptionWithEmptySiteId()
     {
-        var ex = Assert.ThrowsAny<ArgumentException>(() => CreateJob(siteId: new SiteId()));
-        Assert.Equal("siteId", ex.ParamName);
+        var ex = Assert.Throws<DomainValidationException>(() => CreateJob(siteId: new SiteId()));
+        Assert.Equal("siteId", ex.Field);
     }
 
     [Theory]

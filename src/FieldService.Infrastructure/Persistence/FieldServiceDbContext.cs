@@ -1,9 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using FieldService.Domain.Jobs;
+using FieldService.Domain.Common;
 
 namespace FieldService.Infrastructure.Persistence;
 
-public class FieldServiceDbContext : DbContext
+public class FieldServiceDbContext : DbContext, IUnitOfWork
 {
     public FieldServiceDbContext(DbContextOptions<FieldServiceDbContext> options)
         : base(options)
